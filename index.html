@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>北京智慧導遊 - 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f8fafc; font-family: sans-serif; -webkit-tap-highlight-color: transparent; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .card { background: white; border-radius: 1.2rem; padding: 1.2rem; margin-bottom: 1rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .tag-eat { background: #ffedd5; color: #9a3412; padding: 2px 8px; border-radius: 99px; font-weight: bold; font-size: 0.75rem; }
+        .tag-buy { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 99px; font-weight: bold; font-size: 0.75rem; }
+        .nav-btn { background: #007aff; color: white; padding: 8px 15px; border-radius: 8px; font-size: 0.85rem; font-weight: bold; display: inline-flex; align-items: center; gap: 4px; }
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; justify-content: space-around; padding: 10px 0; border-top: 1px solid #e5e7eb; padding-bottom: max(10px, env(safe-area-inset-bottom)); z-index: 100; }
+        .nav-item { color: #94a3b8; font-size: 0.7rem; text-align: center; flex: 1; }
+        .nav-item.active { color: #007aff; }
+    </style>
+</head>
+<body class="pb-24">
+
+    <div class="bg-blue-600 p-6 pt-12 text-white shadow-lg">
+        <h1 class="text-2xl font-bold">北京之旅 🇨🇳</h1>
+        <p class="text-sm opacity-80 mt-1">1/05 - 1/09 | 🏨 漫心酒店 (王府井店)</p>
+    </div>
+
+    <div id="tab1" class="tab-content active p-4">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="font-bold text-lg"><i class="fas fa-calendar-alt text-blue-500 mr-2"></i>五日行程卡片</h2>
+            <span class="text-xs text-gray-500">2026 北京</span>
+        </div>
+
+        <div class="card">
+            <div class="flex justify-between items-center mb-2">
+                <span class="font-black text-blue-600">01/05 (一)</span>
+                <span class="text-sm text-gray-400">🌤️ 抵達北京</span>
+            </div>
+            <p class="text-sm font-bold text-gray-700">🛫 航班：CI511 (07:45 - 11:10)</p>
+            <p class="text-xs text-gray-500 mb-3">📍 首都機場 T3 ➔ 飯店 (34.8km)</p>
+            <div class="space-x-2">
+                <a href="https://uri.amap.com/marker?position=116.4108,39.9167&name=漫心飯店" class="nav-btn"><i class="fas fa-hotel"></i> 導航至飯店</a>
+            </div>
+            <div class="mt-3 pt-3 border-t">
+                <p><span class="tag-eat">必吃美食</span> <b>四季民福烤鴨</b> (飯店附近)</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="font-black text-blue-600 mb-2">01/06 (二) 皇家園林</div>
+            <p class="text-sm text-gray-700">• <b>頤和園</b> ➔ <b>圓明園</b></p>
+            <p class="text-xs text-gray-500 mt-1">💡 兩個景點距離約 2.9 公里</p>
+            <div class="mt-3 pt-3 border-t">
+                <p><span class="tag-buy">必買伴手禮</span> 頤和園文創紙膠帶</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="font-black text-blue-600 mb-2">01/07 (三) 皇城中心</div>
+            <p class="text-sm text-gray-700">• <b>故宮</b> ➔ <b>天安門</b> ➔ <b>天壇</b></p>
+            <p class="text-xs text-red-500 font-bold mt-1">⚠️ 重要：故宮須提前 7 天預約</p>
+            <p class="text-xs text-gray-500 mt-1">📌 預約代號：需查看微信小程式</p>
+        </div>
+
+        <div class="card">
+            <div class="font-black text-blue-600 mb-2">01/08 (四) 樂園日</div>
+            <p class="text-sm text-gray-700">• <b>北京環球影城</b> (一整天)</p>
+            <div class="mt-3 pt-3 border-t">
+                <p><span class="tag-eat">必吃美食</span> 黃油啤酒 (Butterbeer)</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="font-black text-blue-600 mb-2">01/09 (五) 賦歸</div>
+            <p class="text-sm text-gray-700">🛫 航班：CI512 (12:25 起飛)</p>
+            <p class="text-xs text-gray-500 mt-1">💡 建議 09:30 出發前往機場</p>
+        </div>
+    </div>
+
+    <div id="tab2" class="tab-content p-4">
+        <div class="flex items-center justify-between mb-4">
+            <h2 class="font-bold text-lg"><i class="fas fa-radar text-blue-500 mr-2"></i>景點距離雷達</h2>
+            <button onclick="getLocation()" class="text-sm text-blue-600 font-bold bg-blue-50 px-3 py-1 rounded-full">更新距離</button>
+        </div>
+        <div id="radar-list" class="space-y-3">
+            <p class="text-center text-gray-400 py-10">點擊上方按鈕計算距離</p>
+        </div>
+    </div>
+
+    <div id="tab3" class="tab-content p-4">
+        <h2 class="font-bold text-lg mb-4">💰 快速記帳</h2>
+        <div class="card bg-gray-50">
+            <input id="expName" type="text" placeholder="項目" class="w-full p-2 mb-2 border rounded">
+            <input id="expAmt" type="number" placeholder="金額 (RMB)" class="w-full p-2 mb-2 border rounded">
+            <button onclick="saveExp()" class="w-full bg-blue-600 text-white p-2 rounded font-bold">儲存</button>
+            <div id="expList" class="mt-4 text-xs"></div>
+        </div>
+        <h2 class="font-bold text-lg mt-6 mb-4">📞 緊急聯絡</h2>
+        <div class="card">
+            <p class="text-sm">報警：110</p>
+            <p class="text-sm">急救：120</p>
+            <p class="text-sm mt-2 font-bold text-red-500 italic">住宿地址：東城區王府井大街 88 號</p>
+        </div>
+    </div>
+
+    <nav class="bottom-nav">
+        <div onclick="switchTab('tab1', this)" class="nav-item active">
+            <i class="fas fa-calendar-day nav-icon"></i><div>行程</div>
+        </div>
+        <div onclick="switchTab('tab2', this)" class="nav-item">
+            <i class="fas fa-location-arrow nav-icon"></i><div>雷達</div>
+        </div>
+        <div onclick="switchTab('tab3', this)" class="nav-item">
+            <i class="fas fa-wallet nav-icon"></i><div>工具/記帳</div>
+        </div>
+    </nav>
+
+    <script>
+        // 切換分頁
+        function switchTab(id, el) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            el.classList.add('active');
+        }
+
+        // 定位景點資料
+        const spots = [
+            { name: "故宮", lat: 39.9163, lng: 116.3971 },
+            { name: "天壇", lat: 39.8822, lng: 116.4075 },
+            { name: "頤和園", lat: 39.9997, lng: 116.2733 },
+            { name: "什剎海", lat: 39.9394, lng: 116.3916 },
+            { name: "南鑼鼓巷", lat: 39.9378, lng: 116.4025 },
+            { name: "環球影城", lat: 39.8550, lng: 116.6770 }
+        ];
+
+        // 計算距離
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(pos => {
+                    const uLat = pos.coords.latitude; const uLng = pos.coords.longitude;
+                    let html = "";
+                    spots.forEach(s => {
+                        const d = (Math.sqrt(Math.pow(uLat-s.lat,2) + Math.pow(uLng-s.lng,2)) * 111).toFixed(1);
+                        const url = `https://uri.amap.com/marker?position=${s.lng},${s.lat}&name=${s.name}&coordinate=gaode&callnative=1`;
+                        html += `<div class="card flex justify-between items-center">
+                                    <div><p class="font-bold">${s.name}</p><p class="text-xs text-blue-500">約 ${d}km</p></div>
+                                    <a href="${url}" class="nav-btn">高德導航</a>
+                                 </div>`;
+                    });
+                    document.getElementById("radar-list").innerHTML = html;
+                });
+            }
+        }
+
+        // 記帳功能
+        function saveExp() {
+            const n = document.getElementById('expName').value;
+            const a = document.getElementById('expAmt').value;
+            if(!n || !a) return;
+            const item = `<div>• ${n}: ¥${a}</div>`;
+            document.getElementById('expList').innerHTML += item;
+            document.getElementById('expName').value = ''; document.getElementById('expAmt').value = '';
+        }
+    </script>
+</body>
+</html>
